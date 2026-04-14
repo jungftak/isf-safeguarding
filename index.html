@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>ISF Academy — Safeguarding Workshop</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003d80;
+            --primary-dark: #002d60;
+            --primary-light: #004a99;
+            --secondary: #5abde7;
+            --secondary-light: #e8f4fd;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --grey-50: #f7f8fa;
+            --grey-100: #f0f1f3;
+            --grey-200: #e2e5e9;
+            --grey-300: #d0d4da;
+            --grey-500: #6c757d;
+            --grey-700: #495057;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            color: var(--black);
+            background: var(--grey-50);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo img {
+            height: 38px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .header-back {
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: transparent;
+            font-family: var(--font);
+        }
+
+        .header-back:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-section {
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-200);
+            padding: 14px 20px;
+        }
+
+        .progress-container { max-width: 800px; margin: 0 auto; }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-case-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+
+        .progress-step {
+            font-size: 12px;
+            color: var(--grey-500);
+            font-weight: 500;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--grey-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+        /* ===== LANDING PAGE ===== */
+        .landing { padding: 36px 0 60px; }
+
+        .landing-header { text-align: center; margin-bottom: 36px; }
+
+        .landing-logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .landing-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .landing-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .landing-subtitle {
+            font-size: 16px;
+            color: var(--grey-500);
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+
+        .landing-facilitators {
+            font-size: 14px;
+            color: var(--grey-700);
+            font-weight: 500;
+        }
+
+        .landing-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+            margin: 20px auto;
+        }
+
+        .landing-instruction {
+            font-size: 15px;
+            color: var(--grey-500);
+            font-style: italic;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== CASE CARDS ===== */
+        .case-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .case-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--grey-200);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardIn 0.5s ease forwards;
+        }
+
+        .case-card:nth-child(1) { animation-delay: 0.15s; }
+        .case-card:nth-child(2) { animation-delay: 0.3s; }
+        .case-card:nth-child(3) { animation-delay: 0.45s; }
+
+        @keyframes cardIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .case-card:active {
+            transform: translateY(-2px);
+        }
+
+        .case-card-image-wrapper {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .case-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .case-card:hover .case-card-image {
+            transform: scale(1.05);
+        }
+
+        .case-card-body { padding: 20px 22px 22px; }
+
+        .case-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .case-card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .case-card-desc {
+            font-size: 14px;
+            color: var(--grey-500);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .case-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .case-card-cta svg {
+            transition: transform 0.2s ease;
+        }
+
+        .case-card:hover .case-card-cta svg {
+            transform: translateX(4px);
+        }
+
+        /* ===== PAGE WRAPPER ===== */
+        .page-wrapper { padding: 28px 0 100px; }
+
+        .page-content {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== CONTENT CARD ===== */
+        .content-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--grey-200);
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        /* ===== DISCLAIMER ===== */
+        .disclaimer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0e0b0;
+        }
+
+        .disclaimer-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: #fff8e6;
+            border: 2px solid #f0d060;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .disclaimer-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #9a7b10;
+        }
+
+        .disclaimer-header p {
+            font-size: 13px;
+            color: #b8960b;
+            font-weight: 500;
+        }
+
+        .disclaimer-body {
+            background: #fffdf5;
+            border: 1px solid #f0e8c8;
+            border-radius: var(--radius-sm);
+            padding: 22px;
+        }
+
+        .disclaimer-body p {
+            font-size: 15px;
+            color: #4a4020;
+            margin-bottom: 14px;
+            line-height: 1.75;
+        }
+
+        .disclaimer-body p:last-child { margin-bottom: 0; }
+
+        .disclaimer-processes {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+        }
+
+        .disclaimer-processes li {
+            font-size: 15px;
+            color: #4a4020;
+            padding: 5px 0 5px 24px;
+            position: relative;
+        }
+
+        .disclaimer-processes li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #9a7b10;
+            font-weight: 700;
+        }
+
+        .disclaimer-note {
+            font-size: 14px;
+            color: #7a6a30;
+            border-top: 1px solid #f0e8c8;
+            padding-top: 14px;
+            margin-top: 4px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* ===== QUOTE BLOCKS ===== */
+        .quote-block {
+            background: var(--secondary-light);
+            border-left: 4px solid var(--secondary);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 18px 22px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+            top: -6px;
+            left: 12px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            font-size: 16px;
+            font-style: italic;
+            color: var(--primary);
+            line-height: 1.65;
+            padding-left: 20px;
+        }
+
+        /* ===== NARRATIVE TEXT ===== */
+        .narrative {
+            font-size: 16px;
+            color: var(--grey-700);
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        /* ===== INDICATOR LIST ===== */
+        .indicator-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .indicator-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--grey-100);
+            font-size: 15px;
+            color: var(--grey-700);
+            line-height: 1.55;
+        }
+
+        .indicator-list li:last-child { border-bottom: none; }
+
+        .indicator-dot {
+            width: 10px;
+            height: 10px;
+            min-width: 10px;
+            background: var(--secondary);
+            border-radius: 50%;
+            margin-top: 6px;
+        }
+
+        /* ===== STEP HEADER ===== */
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .step-badge {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,61,128,0.3);
+        }
+
+        .step-info {}
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .step-subtitle {
+            font-size: 12px;
+            color: var(--grey-500);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ===== ACTION LIST ===== */
+        .action-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .action-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            background: var(--grey-50);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            color: var(--grey-700);
+            line-height: 1.6;
+            border-left: 3px solid transparent;
+        }
+
+        .action-list li:nth-child(odd) {
+            border-left-color: var(--secondary);
+        }
+
+        .action-list li:nth-child(even) {
+            border-left-color: var(--primary);
+        }
+
+        .action-check {
+            color: #22863a;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 2px;
+            min-width: 18px;
+        }
+
+        .action-intro {
+            font-size: 15px;
+            color: var(--grey-700);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== KEY LEARNINGS ===== */
+        .learnings-grid { display: flex; flex-direction: column; gap: 12px; }
+
+        .learning-card {
+            background: linear-gradient(135deg, #edf6ff 0%, #f5faff 100%);
+            border: 1px solid #c8ddf4;
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .learning-icon {
+            font-size: 24px;
+            min-width: 28px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .learning-card p {
+            font-size: 15px;
+            color: var(--primary);
+            font-weight: 500;
+            line-height: 1.65;
+        }
+
+        /* ===== REFLECTION ===== */
+        .reflection-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reflection-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .reflection-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .reflection-card > * { position: relative; z-index: 1; }
+
+        .reflection-icon { font-size: 42px; margin-bottom: 16px; }
+
+        .reflection-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 14px;
+        }
+
+        .reflection-question {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .reflection-divider {
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 1px;
+            margin: 0 auto 20px;
+        }
+
+        .reflection-instruction {
+            font-size: 15px;
+            opacity: 0.85;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .reflection-instruction strong {
+            opacity: 1;
+            font-style: normal;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 2px 6px rgba(0,61,128,0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,61,128,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--grey-700);
+            border: 2px solid var(--grey-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #f0f4f8;
+        }
+
+        .btn-home {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-home:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .nav-spacer { flex: 1; }
+
+        /* ===== UTILITY ===== */
+        .hidden { display: none !important; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .case-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .landing-title { font-size: 36px; }
+            .content-card { padding: 36px 32px; }
+            .case-card-image-wrapper { height: 220px; }
+            .header { padding: 16px 28px; }
+            .progress-section { padding: 16px 28px; }
+            .container { padding: 0 28px; }
+        }
+
+        @media (max-width: 480px) {
+            .header { padding: 12px 16px; }
+            .header-title { font-size: 13px; }
+            .header-back { padding: 7px 12px; font-size: 12px; }
+            .landing { padding: 28px 0 48px; }
+            .landing-title { font-size: 24px; }
+            .landing-logo { width: 60px; }
+            .page-title { font-size: 20px; }
+            .step-title { font-size: 18px; }
+            .reflection-question { font-size: 19px; }
+            .content-card { padding: 22px 18px; }
+            .quote-block { padding: 16px 18px; }
+            .quote-block p { font-size: 15px; padding-left: 16px; }
+            .nav-buttons { gap: 8px; }
+            .btn { padding: 12px 18px; font-size: 14px; }
+        }
+
+        @media (max-width: 360px) {
+            .btn { padding: 11px 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-logo">
+            <img src="images/logo.png" alt="ISF Academy">
+            <span class="header-title">ISF Academy</span>
+        </div>
+        <button class="header-back hidden" id="backBtn" onclick="goHome()">
+            ← &nbsp;Back to Cases
+        </button>
+    </header>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div class="progress-section hidden" id="progressSection">
+        <div class="progress-container">
+            <div class="progress-label">
+                <span class="progress-case-title" id="progressTitle"></span>
+                <span class="progress-step" id="progressStep"></span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container" id="app"></main>
+
+    <script>
+    // ============================================================
+    //  CONFIGURATION
+    // ============================================================
+    const IMAGES = {
+        logo:  'images/logo.png',
+        caseA: 'images/case-a.jpg',
+        caseB: 'images/case-b.jpg',
+        caseC: 'images/case-c.jpg'
+    };
+
+    // ============================================================
+    //  SHARED CONTENT
+    // ============================================================
+    const DISCLAIMER_HTML = `
+        <div class="disclaimer-header">
+            <div class="disclaimer-icon">⚠</div>
+            <div>
+                <h2>Disclaimer</h2>
+                <p>Please read before proceeding</p>
+            </div>
+        </div>
+        <div class="disclaimer-body">
+            <p>These are <strong>composite training scenarios</strong> based on common safeguarding patterns and follow‑up processes at ISF. They do not represent a real case — they are built from themes and features across a range of recent ISF Academy cases.</p>
+            <p>The steps taken reflect actual ISF safeguarding processes:</p>
+            <ul class="disclaimer-processes">
+                <li>Listening without investigating</li>
+                <li>Recording verbatim</li>
+                <li>Same‑day reporting</li>
+                <li>DSL follow‑up</li>
+            </ul>
+            <p class="disclaimer-note">No details come from a single child, staff member, family, or incident. Names, ages, wording, timing, and specifics are intentionally altered or blended.</p>
+        </div>
+    `;
+
+    // ============================================================
+    //  CASE DATA
+    // ============================================================
+    const CASES = {
+        a: {
+            title: 'Case Study A',
+            subtitle: 'Emotional Abuse / Harsh Parenting & Academic Pressure',
+            image: IMAGES.caseA,
+            tagline: 'A Year 4 teacher notices signs of emotional distress linked to academic pressure and harsh home consequences.',
+            pages: [
+                {
+                    stepName: 'Disclaimer',
+                    html: DISCLAIMER_HTML
+                },
+                {
+                    stepName: 'Context & Disclosure',
+                    html: `
+                        <div class="page-subtitle">Case Study A — Context</div>
+                        <h2 class="page-title">Context & Disclosure</h2>
+                        <p class="narrative">A Year 4 teacher notices that <strong>"Student B"</strong> becomes highly distressed during assessments and frequently tears up work if they make small mistakes.</p>
+                        <p class="narrative">During a pastoral check‑in, the student says:</p>
+                        <div class="quote-block">
+                            <p>"If I don't get everything right, my mum shouts for a long time."</p>
+                        </div>
+                        <p class="narrative">Later the same day, the student adds:</p>
+                        <div class="quote-block">
+                            <p>"Last night I had to stand in the corner until bedtime because I got two questions wrong."</p>
+                        </div>
+                        <p class="narrative">The student appears tearful and says:</p>
+                        <div class="quote-block">
+                            <p>"Please don't tell anyone. I just need to try harder."</p>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Safeguarding Indicators',
+                    html: `
+                        <div class="page-subtitle">Case Study A — Indicators</div>
+                        <h2 class="page-title">Safeguarding Indicators</h2>
+                        <ul class="indicator-list">
+                            <li><span class="indicator-dot"></span><span>Repeated emotional distress linked to academic performance</span></li>
+                            <li><span class="indicator-dot"></span><span>Disclosure of prolonged shouting and punitive consequences</span></li>
+                            <li><span class="indicator-dot"></span><span>Child taking responsibility for harm</span></li>
+                            <li><span class="indicator-dot"></span><span>Fear of adult reaction and request for secrecy</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Immediate Response',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">1</div>
+                            <div class="step-info">
+                                <div class="step-title">Immediate Response</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Teacher listened calmly and validated the student's feelings</span></li>
+                            <li><span class="action-check">✓</span><span>Avoided minimising or reassuring secrecy</span></li>
+                            <li><span class="action-check">✓</span><span>Clearly explained the need to share concerns to help keep the student safe</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Recording',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">2</div>
+                            <div class="step-info">
+                                <div class="step-title">Recording</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <p class="action-intro">Teacher documented:</p>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Exact words used by the student (quoted)</span></li>
+                            <li><span class="action-check">✓</span><span>Observable emotional state</span></li>
+                            <li><span class="action-check">✓</span><span>Context (learning task, timing)</span></li>
+                            <li><span class="action-check">✓</span><span>No assumptions or interpretations about intent were included</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Reporting',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">3</div>
+                            <div class="step-info">
+                                <div class="step-title">Reporting</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Concern was reported the same day to the DSL</span></li>
+                            <li><span class="action-check">✓</span><span>Teacher did not contact parents or investigate further</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Follow‑Up',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">4</div>
+                            <div class="step-info">
+                                <div class="step-title">Safeguarding Follow‑Up</div>
+                                <div class="step-subtitle">Leadership Level</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Concern recognised as emotional abuse linked to academic pressure</span></li>
+                            <li><span class="action-check">✓</span><span>DSL reviewed patterns and considered cumulative risk</span></li>
+                            <li><span class="action-check">✓</span><span>Pastoral and safeguarding supports were put in place in line with procedures</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Key Learnings',
+                    html: `
+                        <div class="page-subtitle">Case Study A</div>
+                        <h2 class="page-title">Key Learning Takeaways</h2>
+                        <div class="learnings-grid">
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Emotional harm <strong>is</strong> a safeguarding concern — not "just pressure."</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>High achievement environments can <strong>mask vulnerability</strong>.</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Requests for secrecy should <strong>increase</strong> concern, not reduce it.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Reflection',
+                    html: `
+                        <div class="reflection-card">
+                            <div class="reflection-icon">💬</div>
+                            <div class="reflection-label">Reflection Question</div>
+                            <div class="reflection-question">What signals tell you this is a safeguarding concern?</div>
+                            <div class="reflection-divider"></div>
+                            <div class="reflection-instruction">Please discuss in your group, write your answer, and <strong>post it on the board</strong>.</div>
+                        </div>
+                    `
+                }
+            ]
+        },
+
+        b: {
+            title: 'Case Study B',
+            subtitle: 'Peer‑on‑Peer Harmful Sexual Behaviour',
+            image: IMAGES.caseB,
+            tagline: 'A Year 5 student discloses concerning peer behaviour involving sexualised content and coercion.',
+            pages: [
+                {
+                    stepName: 'Disclaimer',
+                    html: DISCLAIMER_HTML
+                },
+                {
+                    stepName: 'Context & Disclosure',
+                    html: `
+                        <div class="page-subtitle">Case Study B — Context</div>
+                        <h2 class="page-title">Context & Disclosure</h2>
+                        <p class="narrative">During lunch duty, a Year 5 teacher notices a small group of students whispering and laughing. Later that day, <strong>"Student C"</strong> asks to speak privately.</p>
+                        <p class="narrative">The student says:</p>
+                        <div class="quote-block">
+                            <p>"Some kids in my class showed pictures of private parts on their iPad and dared someone to touch me in the bathroom."</p>
+                        </div>
+                        <p class="narrative">The student looks embarrassed and adds:</p>
+                        <div class="quote-block">
+                            <p>"It's happened a few times. I didn't want to tell because I thought I'd get in trouble too."</p>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Safeguarding Indicators',
+                    html: `
+                        <div class="page-subtitle">Case Study B — Indicators</div>
+                        <h2 class="page-title">Safeguarding Indicators</h2>
+                        <ul class="indicator-list">
+                            <li><span class="indicator-dot"></span><span>Sexualised behaviour between peers</span></li>
+                            <li><span class="indicator-dot"></span><span>Coercion and pressure</span></li>
+                            <li><span class="indicator-dot"></span><span>Repeated incidents</span></li>
+                            <li><span class="indicator-dot"></span><span>Fear of blame or punishment</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Immediate Response',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">1</div>
+                            <div class="step-info">
+                                <div class="step-title">Immediate Response</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Teacher listened calmly and did not express shock</span></li>
+                            <li><span class="action-check">✓</span><span>Thanked the student for sharing</span></li>
+                            <li><span class="action-check">✓</span><span>Did not ask further questions about who, when, or how</span></li>
+                            <li><span class="action-check">✓</span><span>Explained clearly that the information would need to be shared to help keep them safe</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Recording',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">2</div>
+                            <div class="step-info">
+                                <div class="step-title">Recording</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <p class="action-intro">Teacher recorded:</p>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>The student's exact words</span></li>
+                            <li><span class="action-check">✓</span><span>Emotional presentation (embarrassed, hesitant)</span></li>
+                            <li><span class="action-check">✓</span><span>Context of disclosure</span></li>
+                            <li><span class="action-check">✓</span><span>No assumptions were made about intent or responsibility</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Reporting',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">3</div>
+                            <div class="step-info">
+                                <div class="step-title">Reporting</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Concern was reported the same day to the DSL</span></li>
+                            <li><span class="action-check">✓</span><span>No independent follow‑up with other students was initiated</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Follow‑Up',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">4</div>
+                            <div class="step-info">
+                                <div class="step-title">Safeguarding Follow‑Up</div>
+                                <div class="step-subtitle">Leadership Level</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Assessed as a safeguarding concern involving peer‑on‑peer harmful sexual behaviour</span></li>
+                            <li><span class="action-check">✓</span><span>DSL reviewed patterns and supervision contexts</span></li>
+                            <li><span class="action-check">✓</span><span>Safeguarding and pastoral steps aligned with mandatory reporting requirements and school procedures</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Key Learnings',
+                    html: `
+                        <div class="page-subtitle">Case Study B</div>
+                        <h2 class="page-title">Key Learning Takeaways</h2>
+                        <div class="learnings-grid">
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Peer‑on‑peer sexualised behaviour is a <strong>safeguarding issue</strong>, not just behaviour management.</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Children often <strong>fear being blamed</strong> or punished.</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Repeated low‑level incidents can indicate a <strong>significant risk</strong>.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Reflection',
+                    html: `
+                        <div class="reflection-card">
+                            <div class="reflection-icon">💬</div>
+                            <div class="reflection-label">Reflection Question</div>
+                            <div class="reflection-question">What would you include in your report?</div>
+                            <div class="reflection-divider"></div>
+                            <div class="reflection-instruction">Please discuss in your group, write your answer, and <strong>post it on the board</strong>.</div>
+                        </div>
+                    `
+                }
+            ]
+        },
+
+        c: {
+            title: 'Case Study C',
+            subtitle: 'Self‑Harm / Suicidal Ideation',
+            image: IMAGES.caseC,
+            tagline: 'A teacher observes self‑harm behaviour and hears concerning language about not wanting to wake up.',
+            pages: [
+                {
+                    stepName: 'Disclaimer',
+                    html: DISCLAIMER_HTML
+                },
+                {
+                    stepName: 'Context & Disclosure',
+                    html: `
+                        <div class="page-subtitle">Case Study C — Context</div>
+                        <h2 class="page-title">Context & Disclosure</h2>
+                        <p class="narrative">During a lesson, a teacher notices that <strong>"Student D"</strong> is repeatedly scratching their arm with a sharp classroom tool. When reminded to stop, the student shrugs and says:</p>
+                        <div class="quote-block">
+                            <p>"It helps when I feel stressed."</p>
+                        </div>
+                        <p class="narrative">Later that day, during a quiet check‑in, the student says:</p>
+                        <div class="quote-block">
+                            <p>"Sometimes I wish I wouldn't wake up."</p>
+                        </div>
+                        <p class="narrative">The student quickly adds:</p>
+                        <div class="quote-block">
+                            <p>"I wouldn't actually do anything. I just feel like that when school is hard."</p>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Safeguarding Indicators',
+                    html: `
+                        <div class="page-subtitle">Case Study C — Indicators</div>
+                        <h2 class="page-title">Safeguarding Indicators</h2>
+                        <ul class="indicator-list">
+                            <li><span class="indicator-dot"></span><span>Self‑harm behaviour observed in school</span></li>
+                            <li><span class="indicator-dot"></span><span>Verbal expression of passive suicidal ideation</span></li>
+                            <li><span class="indicator-dot"></span><span>Emotional distress linked to academic pressure</span></li>
+                            <li><span class="indicator-dot"></span><span>Minimising risk after disclosure</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Immediate Response',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">1</div>
+                            <div class="step-info">
+                                <div class="step-title">Immediate Response</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Teacher remained calm and took the disclosure seriously</span></li>
+                            <li><span class="action-check">✓</span><span>Thanked the student for sharing</span></li>
+                            <li><span class="action-check">✓</span><span>Did not attempt to assess risk level or provide reassurance about outcomes</span></li>
+                            <li><span class="action-check">✓</span><span>Explained clearly that the concern would need to be shared to ensure safety</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Recording',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">2</div>
+                            <div class="step-info">
+                                <div class="step-title">Recording</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <p class="action-intro">Teacher recorded:</p>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Exact words used by the student</span></li>
+                            <li><span class="action-check">✓</span><span>Observed behaviour (scratching with an object)</span></li>
+                            <li><span class="action-check">✓</span><span>Emotional presentation and context</span></li>
+                            <li><span class="action-check">✓</span><span>Language remained factual and neutral</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Reporting',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">3</div>
+                            <div class="step-info">
+                                <div class="step-title">Reporting</div>
+                                <div class="step-subtitle">Steps Taken — Practice Model</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Concern was escalated immediately / same day to the DSL</span></li>
+                            <li><span class="action-check">✓</span><span>Teacher did not delay due to the student saying they "wouldn't act on it"</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Follow‑Up',
+                    html: `
+                        <div class="step-header">
+                            <div class="step-badge">4</div>
+                            <div class="step-info">
+                                <div class="step-title">Safeguarding Follow‑Up</div>
+                                <div class="step-subtitle">Leadership Level</div>
+                            </div>
+                        </div>
+                        <ul class="action-list">
+                            <li><span class="action-check">✓</span><span>Concern treated as a safeguarding issue due to self‑harm behaviour and suicidal language</span></li>
+                            <li><span class="action-check">✓</span><span>DSL initiated appropriate safeguarding and wellbeing procedures</span></li>
+                            <li><span class="action-check">✓</span><span>Ongoing monitoring and support were put in place</span></li>
+                        </ul>
+                    `
+                },
+                {
+                    stepName: 'Key Learnings',
+                    html: `
+                        <div class="page-subtitle">Case Study C</div>
+                        <h2 class="page-title">Key Learning Takeaways</h2>
+                        <div class="learnings-grid">
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p><strong>All suicidal language must be taken seriously</strong>, even if framed as "not serious."</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p>Staff should <strong>not assess risk or intent</strong> themselves.</p>
+                            </div>
+                            <div class="learning-card">
+                                <div class="learning-icon">💡</div>
+                                <p><strong>Immediate reporting</strong> is essential for student safety.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    stepName: 'Reflection',
+                    html: `
+                        <div class="reflection-card">
+                            <div class="reflection-icon">💬</div>
+                            <div class="reflection-label">Reflection Question</div>
+                            <div class="reflection-question">What helps you decide to report now?<br><em style="font-size:0.8em;opacity:0.8">(Don't Wait)</em></div>
+                            <div class="reflection-divider"></div>
+                            <div class="reflection-instruction">Please discuss in your group, write your answer, and <strong>post it on the board</strong>.</div>
+                        </div>
+                    `
+                }
+            ]
+        }
+    };
+
+    // ============================================================
+    //  STATE
+    // ============================================================
+    let currentView = 'landing';
+    let currentCase = null;
+    let currentPage = 0;
+
+    // ============================================================
+    //  DOM REFERENCES
+    // ============================================================
+    const app           = document.getElementById('app');
+    const backBtn       = document.getElementById('backBtn');
+    const progressSec   = document.getElementById('progressSection');
+    const progressTitle = document.getElementById('progressTitle');
+    const progressStep  = document.getElementById('progressStep');
+    const progressFill  = document.getElementById('progressFill');
+
+    // ============================================================
+    //  NAVIGATION
+    // ============================================================
+    function goHome() {
+        currentView = 'landing';
+        currentCase = null;
+        currentPage = 0;
+        backBtn.classList.add('hidden');
+        progressSec.classList.add('hidden');
+        renderLanding();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCase(caseId) {
+        currentView = 'case';
+        currentCase = caseId;
+        currentPage = 0;
+        backBtn.classList.remove('hidden');
+        progressSec.classList.remove('hidden');
+        renderCasePage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextPage() {
+        const totalPages = CASES[currentCase].pages.length;
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            renderCasePage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function prevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            renderCasePage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // ============================================================
+    //  RENDERING
+    // ============================================================
+    function renderLanding() {
+        const arrowSVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        let cardsHTML = '';
+        for (const [id, c] of Object.entries(CASES)) {
+            cardsHTML += `
+                <div class="case-card" onclick="openCase('${id}')">
+                    <div class="case-card-image-wrapper">
+                        <img class="case-card-image" src="${c.image}" alt="${c.title}" onerror="this.style.opacity='0'">
+                    </div>
+                    <div class="case-card-body">
+                        <div class="case-card-label">${c.title}</div>
+                        <div class="case-card-title">${c.subtitle}</div>
+                        <p class="case-card-desc">${c.tagline}</p>
+                        <div class="case-card-cta">Explore Case Study ${arrowSVG}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        app.innerHTML = `
+            <div class="landing">
+                <div class="landing-header">
+                    <img class="landing-logo" src="${IMAGES.logo}" alt="ISF Academy" onerror="this.style.display='none'">
+                    <div class="landing-badge">PD Day #3</div>
+                    <h1 class="landing-title">Safeguarding Workshop</h1>
+                    <p class="landing-subtitle">Friday 8th May</p>
+                    <p class="landing-facilitators">Facilitated by: Jonathan Mussell and Scott Panico</p>
+                    <div class="landing-divider"></div>
+                    <p class="landing-instruction">Please explore the three case studies and answer the reflection questions in your group.</p>
+                </div>
+                <div class="case-cards">${cardsHTML}</div>
+            </div>
+        `;
+    }
+
+    function renderCasePage() {
+        const caseData   = CASES[currentCase];
+        const page       = caseData.pages[currentPage];
+        const totalPages = caseData.pages.length;
+        const isFirst    = currentPage === 0;
+        const isLast     = currentPage === totalPages - 1;
+
+        // Update progress bar
+        progressTitle.textContent = caseData.title + ': ' + caseData.subtitle;
+        progressStep.textContent  = (currentPage + 1) + ' of ' + totalPages + ' — ' + page.stepName;
+        progressFill.style.width  = ((currentPage + 1) / totalPages * 100) + '%';
+
+        // Build navigation
+        let navHTML = '<div class="nav-buttons">';
+        if (isFirst) {
+            navHTML += '<div class="nav-spacer"></div>';
+            navHTML += '<button class="btn btn-primary" onclick="nextPage()">Continue &rarr;</button>';
+        } else if (isLast) {
+            navHTML += '<button class="btn btn-outline" onclick="prevPage()">&larr; Previous</button>';
+            navHTML += '<button class="btn btn-home" onclick="goHome()">Return to Case Studies</button>';
+        } else {
+            navHTML += '<button class="btn btn-outline" onclick="prevPage()">&larr; Previous</button>';
+            navHTML += '<button class="btn btn-primary" onclick="nextPage()">Next &rarr;</button>';
+        }
+        navHTML += '</div>';
+
+        // Fade out current content
+        const existingContent = app.querySelector('.page-content');
+        if (existingContent) {
+            existingContent.classList.remove('visible');
+        }
+
+        // Replace content after brief delay for fade-out
+        setTimeout(() => {
+            app.innerHTML = `
+                <div class="page-wrapper">
+                    <div class="page-content">
+                        <div class="content-card">
+                            ${page.html}
+                        </div>
+                        ${navHTML}
+                    </div>
+                </div>
+            `;
+
+            // Trigger fade-in
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const newContent = app.querySelector('.page-content');
+                    if (newContent) newContent.classList.add('visible');
+                });
+            });
+        }, existingContent ? 200 : 0);
+    }
+
+    // ============================================================
+    //  INITIALISE
+    // ============================================================
+    renderLanding();
+    </script>
+</body>
+</html>
